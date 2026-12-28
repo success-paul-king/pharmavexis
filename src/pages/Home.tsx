@@ -1,0 +1,20 @@
+
+import Hero from "../components/home/Hero";
+import CapabilitiesStrip from "../components/home/CapabilitiesStrip";
+import DashboardShowcase from "../components/home/DashboardShowcase";
+import CompactModules from "../components/home/CompactModules";
+import CompactIndustries from "../components/home/CompactIndustries";
+import CompactCTA from "../components/home/CompactCTA";
+
+export default function Home() {
+  return (
+    <main>
+      <Hero />
+      <CapabilitiesStrip />
+      <DashboardShowcase />
+      <CompactModules />
+      <CompactIndustries />
+      <CompactCTA />
+    </main>
+  );
+}
