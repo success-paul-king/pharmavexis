@@ -513,7 +513,7 @@ export default function SecuritySection() {
 
           </div>
 
-          <h2 className="font-heading text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-[1.08] tracking-[-0.055em]">
+          <h1 className="font-heading text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-[1.08] tracking-[-0.055em]">
 
             Built around trust.
 
@@ -523,7 +523,7 @@ export default function SecuritySection() {
 
             </span>
 
-          </h2>
+          </h1>
 
           <p className="mx-auto mt-6 max-w-170 text-base leading-relaxed text-[#647872] sm:text-lg">
 

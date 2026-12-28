@@ -5,11 +5,11 @@
 
 @theme {
   --color-midnight: #061311;
-  --color-emerald-dark: #0D2422;
-  --color-brand: #14B8A6;
-  --color-mint: #A3F7BF;
-  --color-surface: #F4F8F6;
-  --color-muted: #A5BBB5;
+  --color-emerald-dark: #092019;
+  --color-brand: #00A982;
+  --color-mint: #9CF5C4;
+  --color-surface: #F5FAF7;
+  --color-muted: #A5B5AE;
 
   --font-heading: "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;
@@ -27,7 +27,7 @@ body {
   margin: 0;
   min-width: 320px;
   background: #061311;
-  color: #ffffff;
+  color: #F5FAF7;
   font-family: "Inter", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -85,3 +85,12 @@ button {
   }
 }
 section[id] {scroll-margin-top: 84px}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter { animation: page-in .28s ease-out; }
+  @keyframes page-in { from { opacity: .45; } to { opacity: 1; } }
+}
+header a[aria-current="page"] h3, #mobile-navigation a[aria-current="page"] p:first-child { color: var(--color-mint); }
+@media (max-width: 480px) {
+  #content { overflow-wrap: anywhere; }
+}

@@ -633,7 +633,7 @@ export default function DashboardShowcase() {
         <div className="mt-5 flex justify-end">
 
           <Link
-            to="/contact"
+            to="/request-demo"
             className="group inline-flex items-center gap-2 text-sm font-semibold text-[#0D9488] transition-colors hover:text-[#0D2422]"
           >
             Request a demo

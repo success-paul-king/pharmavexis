@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   motion,
   AnimatePresence,
@@ -59,6 +59,11 @@ const icons = {
 };
 
 export default function Navbar() {
+  const {pathname}=useLocation()
+  const currentGroup = navigation.find(group =>
+    pathname === group.href || pathname.startsWith(group.href + "/") ||
+    group.items?.some(item=>item.href===pathname)
+  )?.label
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
@@ -84,6 +89,7 @@ export default function Navbar() {
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        document.querySelector<HTMLButtonElement>('header button[aria-expanded="true"]')?.focus()
         setActiveMenu(null);
         setMobileOpen(false);
         setMobileGroup(null);
@@ -192,24 +198,28 @@ export default function Navbar() {
                       type="button"
                       aria-expanded={activeMenu === group.label}
                       aria-controls="desktop-mega-menu"
+                      onKeyDown={event=>{
+                        if(event.key==="ArrowDown"){
+                          event.preventDefault()
+                          setActiveMenu(group.label)
+                          requestAnimationFrame(()=>document.querySelector<HTMLAnchorElement>("#desktop-mega-menu a")?.focus())
+                        }
+                      }}
                       onMouseEnter={() =>
                         setActiveMenu(group.label)
                       }
-                      onClick={() =>
-                        setActiveMenu(
-                          activeMenu === group.label
-                            ? null
-                            : group.label
-                        )
-                      }
-                      className={`flex items-center gap-1.5 whitespace-nowrap py-7 text-[13px] font-medium transition-colors ${
-                        activeMenu === group.label
+                      onClick={event => setActiveMenu(
+                        event.detail===0 && activeMenu===group.label ? null : group.label
+                      )}
+                      className={`relative flex items-center gap-1.5 whitespace-nowrap py-7 text-[13px] font-medium transition-colors ${
+                        activeMenu === group.label || currentGroup === group.label
                           ? "text-mint"
                           : "text-white/75 hover:text-mint"
                       }`}
                     >
                       {group.label}
 
+                      {currentGroup === group.label && renderUnderline()}
                       <ChevronDown
                         size={14}
                         className={`transition-transform duration-200 ${
@@ -329,6 +339,7 @@ export default function Navbar() {
                           <Link
                             key={item.href}
                             to={item.href}
+                            aria-current={pathname===item.href?"page":pathname.startsWith(item.href+"/")?"location":undefined}
                             onClick={handleNavigation}
                             className="group flex items-start gap-4 rounded-xl border border-transparent p-4 transition-all hover:border-mint/15 hover:bg-white/5"
                           >
@@ -447,7 +458,7 @@ export default function Navbar() {
                             : group.label
                         )
                       }
-                      className="flex w-full items-center justify-between py-4 text-left text-white"
+                      className={`flex w-full items-center justify-between py-4 text-left ${currentGroup===group.label?"text-mint":"text-white"}`}
                     >
                       {group.label}
 
@@ -463,10 +474,12 @@ export default function Navbar() {
 
                     {mobileGroup === group.label && (
                       <div className="space-y-2 pb-4">
+                        <Link className="block py-2 text-sm text-mint" to={group.href} onClick={handleNavigation}>Explore {group.label} →</Link>
                         {group.items.map((item) => (
                           <Link
                             key={item.href}
                             to={item.href}
+                            aria-current={pathname===item.href?"page":pathname.startsWith(item.href+"/")?"location":undefined}
                             onClick={handleNavigation}
                             className="block rounded-lg bg-white/5 p-3"
                           >

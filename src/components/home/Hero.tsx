@@ -1,3 +1,4 @@
+import Headline from "./Headline"
 
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -40,7 +41,7 @@ export default function Hero() {
       <ParticleWave />
 
       {/* Main hero layout */}
-      <div className="relative z-10 mx-auto grid min-h-[calc(100svh-80px)] max-w-360 items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-4 lg:py-8">
+      <div className="relative z-10 mx-auto grid  max-w-360 items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-4 lg:py-8">
 
         {/* Left content */}
         <motion.div
@@ -60,21 +61,15 @@ export default function Hero() {
             </span>
 
             <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-mint sm:text-[10px]">
-              The future of pharmaceutical intelligence
+              Pharmaceutical intelligence
             </span>
           </div>
 
           {/* Headline */}
-          <h1 className="font-heading text-[clamp(2.8rem,4.6vw,5rem)] font-semibold leading-[1.06] tracking-[-0.06em] text-white">
-            Medicine integrity.
-
-            <span className="mt-1 block bg-linear-to-r from-mint via-[#B7FFCF] to-brand bg-clip-text text-transparent">
-              Without blind spots.
-            </span>
-          </h1>
+          <Headline />
 
           {/* Description */}
-          <p className="mx-auto mt-7 max-w-140 text-base leading-relaxed text-muted sm:text-lg lg:mx-0">
+          <p className="mx-auto mt-3 max-w-140 text-base leading-relaxed text-muted sm:text-lg lg:mx-0">
             Connect every batch, shipment and critical storage
             condition through one intelligent pharmaceutical
             platform designed to protect product integrity

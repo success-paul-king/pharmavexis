@@ -8,9 +8,9 @@ export default function Contact(){
  const [draft,setDraft]=useState('')
  return <main className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-2">
  <div><p className="mb-6 font-semibold text-mint">PHARMAVEXIS / ENQUIRIES</p><h1 className="text-5xl font-semibold">{title}</h1>
- <p className="my-6 max-w-md text-lg leading-8 text-muted">Prepare {plan?'a '+plan+' plan':'your'} enquiry for the team. This offline form creates a draft on your device. It does not send a message or create an account.</p>
+ <p className="my-6 max-w-md text-lg leading-8 text-muted">Prepare {plan?'a '+plan+' plan':'your'} enquiry for the team. Download the draft or open it in your email app to add a recipient and send it.</p>
  <Link className="text-mint" to="/demo">Try the interactive demo →</Link></div>
- <form className="grid gap-5 rounded-3xl border border-mint/20 bg-emerald-dark p-7" onChange={()=>setDraft('')} onSubmit={e=>{
+ <form className="grid min-w-0 gap-5 rounded-3xl border border-mint/20 bg-emerald-dark p-7" onChange={()=>setDraft('')} onSubmit={e=>{
  e.preventDefault()
  const data=new FormData(e.currentTarget)
  setDraft([title,plan?'Plan: '+plan:'',...Array.from(data,([k,v])=>k+': '+v)].join('\n'))

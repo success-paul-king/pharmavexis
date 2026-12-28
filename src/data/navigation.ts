@@ -158,22 +158,22 @@ export const navigation: NavigationGroup[] = [
     href: "/company",
     items: [
       {
-        title: "About Pharmavexis",
+        title: "About Us",
         description: "Discover our mission and vision.",
         href: "/company/about",
         icon: "building",
       },
       {
-        title: "Security & Privacy",
-        description: "Our approach to responsible intelligence.",
-        href: "/security",
-        icon: "shield",
+        title: "Leadership",
+        description: "Meet the founders of Pharmavexis.",
+        href: "/company/leadership",
+        icon: "users",
       },
       {
-        title: "Careers",
-        description: "Explore career information.",
-        href: "/company/careers",
-        icon: "users",
+        title: "Our Work",
+        description: "Explore pharmaceutical implementation scenarios.",
+        href: "/company/our-work",
+        icon: "chart",
       },
       {
         title: "Contact",

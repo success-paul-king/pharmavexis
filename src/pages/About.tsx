@@ -168,6 +168,22 @@ export default function About() {
       </div>
     </section>
 
+    <Founders/>
+    <section className="relative isolate overflow-hidden">
+      <div className="absolute inset-0 -z-10 opacity-40"><ParticleWave/></div>
+      <div className={frame+" flex flex-wrap items-center justify-between gap-7 py-14"}>
+        <h2 className="max-w-xl text-3xl font-semibold sm:text-4xl">See how Pharmavexis connects your operations.</h2>
+        <div className="flex flex-wrap gap-3">
+          <Link className={primary} to="/platform">Explore the platform <ArrowUpRight size={18}/></Link>
+          <Link className={button+" border border-mint/40 bg-midnight/75 hover:bg-emerald-dark"} to="/request-demo">Request a demo</Link>
+        </div>
+      </div>
+    </section>
+  </main></MotionConfig>
+}
+
+export function Founders(){
+  return (
     <section className="bg-white text-[#092521]">
       <div className={frame+" py-14 sm:py-16"}>
         <p className={eyebrow+" text-teal-700"}>The people behind Pharmavexis</p>
@@ -187,15 +203,5 @@ export default function About() {
       </div>
     </section>
 
-    <section className="relative isolate overflow-hidden">
-      <div className="absolute inset-0 -z-10 opacity-40"><ParticleWave/></div>
-      <div className={frame+" flex flex-wrap items-center justify-between gap-7 py-14"}>
-        <h2 className="max-w-xl text-3xl font-semibold sm:text-4xl">See how Pharmavexis connects your operations.</h2>
-        <div className="flex flex-wrap gap-3">
-          <Link className={primary} to="/platform">Explore the platform <ArrowUpRight size={18}/></Link>
-          <Link className={button+" border border-mint/40 bg-midnight/75 hover:bg-emerald-dark"} to="/request-demo">Request a demo</Link>
-        </div>
-      </div>
-    </section>
-  </main></MotionConfig>
+  )
 }

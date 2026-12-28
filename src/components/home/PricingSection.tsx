@@ -77,7 +77,7 @@ export default function PricingSection() {
   return (
     <section
       id="pricing"
-      className="relative isolate overflow-hidden bg-midnight py-24 text-white lg:py-32"
+      className="relative isolate overflow-hidden bg-midnight py-14 text-white lg:py-20"
     >
       {/* Ambient lighting */}
 
@@ -128,7 +128,7 @@ export default function PricingSection() {
 
           </div>
 
-          <h2 className="font-heading text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-[1.08] tracking-[-0.055em]">
+          <h1 className="font-heading text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-[1.08] tracking-[-0.055em]">
 
             Intelligence that scales.
 
@@ -138,7 +138,7 @@ export default function PricingSection() {
 
             </span>
 
-          </h2>
+          </h1>
 
           <p className="mx-auto mt-6 max-w-170 text-base leading-relaxed text-muted sm:text-lg">
 

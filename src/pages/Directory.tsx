@@ -1,3 +1,4 @@
+import {studies} from "../data/studies"
 import {motion,MotionConfig} from "motion/react"
 import {useLocation,Link} from 'react-router-dom'
 import {useState} from 'react'
@@ -24,7 +25,7 @@ healthcare:['Trace internal transfers from central stores to wards.','Hospital o
 const info:Record<string,string[]>={
 about:['About Pharmavexis','A shipment can cross several organisations before it reaches a pharmacy. Each handoff creates a record, often in a different system.','Pharmavexis brings those records together so operations and quality teams can follow a batch, investigate gaps and explain their decisions.'],
 careers:['Careers','Our work spans data engineering, product design and pharmaceutical operations.','For a general enquiry, describe a problem you have worked on and the role that interests you. Please leave confidential records out of your examples.'],
-documentation:['Explore the demo','On the homepage, scroll to the dashboard and switch between its five views. Hover over chart points to inspect sample values.','Open Platform and choose Cold-chain Intelligence to compare facilities. Select the workflow steps to explore how a review progresses.','The examples use illustrative data. You can explore them without an account or a device connection.'],
+documentation:['Explore the demo','On the homepage, scroll to the dashboard and switch between its five views. Hover over chart points to inspect sample values.','Open Platform and choose Cold-chain Intelligence to compare facilities. Select the workflow steps to explore how a review progresses.','In Company, open Our Work and choose an implementation. Select a handover, inspect its temperature history or download the reconciliation CSV.'],
 insights:['When a delivery total hides a gap','A warehouse sends 800 units. The receiving report also shows 800. Does that settle the transfer? Only if the records describe the same stock.','Suppose the shipment contained 400 units from each of two lots. The receiver records 500 from one and 300 from the other. The total balances, yet a later lot search could miss 100 units.','Compare quantities by lot and destination before closing a transfer. Preserve the initial count alongside corrections so the next reviewer can follow the change.'],
 privacy:['Website privacy','The interactive examples use sample records. Enquiry drafts are created in your browser. The site does not submit them to a server.','If you choose to send a draft, your email provider processes the message. Avoid personal health information and confidential records.','The website requests fonts from Google Fonts when online. Your browser shares connection details such as your IP address with that service.'],
 cookies:['Cookies and storage','This website does not set advertising or analytics cookies. Dashboard selections are held in memory and reset on reload.','Your browser may cache site files and fonts. Downloaded enquiry drafts remain on your device until you delete them.'],
@@ -71,12 +72,19 @@ function Content(){
  const group=navigation.find(g=>g.href===pathname)
  const item=navigation.flatMap(g=>g.items??[]).find(i=>i.href===pathname)
  const story=item && Object.hasOwn(stories,key)?stories[key]:undefined
- const article=pathname==='/'+key || item ? Object.hasOwn(info,key)?info[key]:undefined:undefined
+ const article=pathname==='/'+key || pathname==='/company/careers' || item ? Object.hasOwn(info,key)?info[key]:undefined:undefined
  const [active,set]=useState(0)
- const demo=<Link className={action} to="/demo">Try the demo <ArrowRight size={17}/></Link>
+ const examples:Record<string,string>={
+  manufacturers:"velquora",distributors:"arclume",pharmacies:"mintrellis",healthcare:"orivane",
+  "medicine-integrity":"frostweir","supply-chain":"arclume","loss-prevention":"mintrellis","quality-management":"paxgrove"
+ }
+ const study=studies.find(s=>s.slug===examples[key]||s.capabilities.includes(key))
+ const demo=<div className="flex flex-wrap items-center gap-5"><Link className={action} to="/demo">Try the demo <ArrowRight size={17}/></Link>
+ {study&&<Link to={"/company/our-work/"+study.slug} className="text-sm font-semibold text-mint hover:underline">View {study.name} case study →</Link>}
+ </div>
  if(group){
  const gallery=group.href==='/industries'
- const icons=[BookOpen,Files,Users,Mail]
+ const icons=group.href==="/company"?[BookOpen,Users,Files,Mail]:[BookOpen,Files,Users,Mail]
  return <main className={wrap}><span className={label}>Pharmavexis</span><h1 className={heading}>{group.label}</h1>
  <div className={'mt-9 grid gap-4 sm:grid-cols-2 '+(gallery?'lg:grid-cols-4':'')}>
  {group.items?.map((entry,i)=>{

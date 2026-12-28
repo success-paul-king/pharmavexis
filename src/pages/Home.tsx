@@ -1,3 +1,4 @@
+import {Highlights} from "./Work"
 
 import Hero from "../components/home/Hero";
 import CapabilitiesStrip from "../components/home/CapabilitiesStrip";
@@ -14,6 +15,7 @@ export default function Home() {
       <DashboardShowcase />
       <CompactModules />
       <CompactIndustries />
+      <Highlights />
       <CompactCTA />
     </main>
   );
