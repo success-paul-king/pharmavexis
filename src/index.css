@@ -2,14 +2,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @import "tailwindcss";
+@import "./redesign.css";
 
 @theme {
-  --color-midnight: #061311;
-  --color-emerald-dark: #092019;
-  --color-brand: #00A982;
-  --color-mint: #9CF5C4;
+  --color-midnight: #05110a;
+  --color-emerald-dark: #0c2115;
+  --color-brand: #31c875;
+  --color-mint: #60e992;
   --color-surface: #F5FAF7;
-  --color-muted: #A5B5AE;
+  --color-muted: #abbeaf;
 
   --font-heading: "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;

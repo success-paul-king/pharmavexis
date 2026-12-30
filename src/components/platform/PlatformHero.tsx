@@ -241,17 +241,15 @@ export default function PlatformHero() {
           </div>
 
           <h1 className="font-heading text-[clamp(2.5rem,4.6vw,4.5rem)] font-semibold leading-[1.08] tracking-[-0.055em]">
-            One platform.
+            One medicine.
 
             <span className="block bg-linear-to-r from-mint to-brand bg-clip-text text-transparent">
-              Complete pharmaceutical visibility.
+              A connected history.
             </span>
           </h1>
 
           <p className="mt-6 max-w-140 text-base leading-relaxed text-muted sm:text-lg">
-            Connect pharmaceutical data, monitor critical
-            conditions and identify potential risks through
-            one intelligent operational workspace.
+            Link product identifiers to the places a medicine has been, the conditions it travelled in and the people reviewing its journey.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">

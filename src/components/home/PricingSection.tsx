@@ -113,7 +113,7 @@ export default function PricingSection() {
           transition={{
             duration: reduceMotion ? 0 : 0.7,
           }}
-          className="mx-auto mb-16 max-w-230 text-center"
+          className="mb-12 max-w-240 text-left"
         >
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-mint/5 px-4 py-2">
 
@@ -130,11 +130,11 @@ export default function PricingSection() {
 
           <h1 className="font-heading text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-[1.08] tracking-[-0.055em]">
 
-            Intelligence that scales.
+            Choose a plan for
 
             <span className="block bg-linear-to-r from-mint to-brand bg-clip-text text-transparent">
 
-              With your ambitions.
+              your operations.
 
             </span>
 
@@ -177,7 +177,7 @@ export default function PricingSection() {
                 whileHover={
                   reduceMotion ? {} : { y: -5 }
                 }
-                className={`group relative isolate flex flex-col overflow-hidden rounded-3xl border p-7 transition-shadow duration-500 sm:p-9 ${
+                className={`group relative isolate flex flex-col overflow-hidden rounded-xl border p-7 transition-shadow duration-500 sm:p-9 ${
                   plan.featured
                     ? "border-mint/60 bg-linear-to-b from-[#123B32] to-[#0D2422] shadow-[0_0_60px_rgba(20,184,166,0.12)]"
                     : "border-mint/15 bg-[#0D2422] hover:shadow-[0_0_35px_rgba(20,184,166,0.08)]"

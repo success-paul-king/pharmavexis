@@ -41,7 +41,7 @@ export function Portfolio() {
       <img alt="" src="./images/challenges/supply-chain.jpg" className="absolute inset-0 -z-20 size-full object-cover object-center opacity-75"/>
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-midnight via-midnight/90 to-midnight/35"/>
       <div className={frame+" py-12 sm:py-16"}>
-        <p className={label}>Our Work</p>
+        <p className="pv-tag">Our Work</p>
         <h1 className="mt-5 text-[clamp(2rem,4.6vw,4rem)] leading-[1.08] font-semibold">Intelligence in action. <span className="block text-mint">Integrity in every batch.</span></h1>
         <p className="mt-5 max-w-xl text-lg leading-7">Explore how connected pharmaceutical intelligence brings visibility, accountability and control to complex medicine supply chains.</p>
         <p className="mt-5 text-xs text-[#cee3db]">{note}</p>
@@ -52,7 +52,7 @@ export function Portfolio() {
         className={'rounded-full border px-4 py-2 text-sm '+(filter===c?'border-mint bg-mint font-semibold text-midnight':'border-white/15 hover:border-mint')}>{c}</button>)}</div>
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {visible.map((s,i)=><motion.article key={s.slug} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:i*.06}}>
-          <Link to={path(s)} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b211d] transition hover:border-mint/60 hover:shadow-[0_8px_45px_#00a98218]">
+          <Link to={path(s)} className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0a1c10] transition hover:border-mint/60 hover:shadow-[0_8px_45px_#00a98218]">
             <div className="relative flex h-44 items-end overflow-hidden p-4">
               <img className="absolute inset-0 size-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" loading={i>2?'lazy':'eager'} src={'./images/'+s.image+'.jpg'} alt=""/>
               <div className="absolute inset-0 bg-linear-to-t from-midnight/65 to-transparent"/>
@@ -91,7 +91,7 @@ export function CaseStudy(){
       <div><Identity study={s}/><p className="mt-4 text-sm text-muted">{s.category} · Fictional implementation</p>
         <h1 className="my-4 text-4xl font-semibold leading-tight sm:text-5xl">{s.title}</h1>
         <p className="text-lg leading-7 text-muted">{s.profile}</p></div>
-      <img className="h-60 w-full rounded-3xl object-cover sm:h-72" alt="" src={'./images/'+s.image+'.jpg'}/>
+      <img className="h-60 w-full rounded-xl object-cover sm:h-72" alt="" src={'./images/'+s.image+'.jpg'}/>
     </header>
     <div className="grid gap-8 border-y border-white/10 py-8 md:grid-cols-2">
       {[["The challenge",s.challenge],["The implementation",s.implementation]].map(([t,p])=><section key={t}><h2 className="text-2xl font-semibold">{t}</h2><p className="mt-3 leading-7 text-muted">{p}</p></section>)}
@@ -102,7 +102,7 @@ export function CaseStudy(){
     </section>
     <section><h2 className={heading+" mb-5"}>Operational dashboard</h2><Operations key={slug} study={s}/></section>
     <div className="my-9 grid gap-6 md:grid-cols-2">
-      <section className="rounded-3xl border border-white/10 bg-[#0b221d] p-6">
+      <section className="rounded-xl border border-white/10 bg-[#0b221d] p-6">
         <h2 className={label}>Illustrative outcome</h2><p className="my-4">{metric}</p>
         <div className="flex items-center gap-5 text-3xl font-semibold"><span>{before} {unit}</span><ArrowRight/><span style={{color:s.color}}><AnimatedCounter value={after}/> {unit}</span></div>
         <p className="mt-3 text-sm text-muted">Baseline compared with the end of week six</p>

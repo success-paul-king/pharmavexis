@@ -92,7 +92,7 @@ export default function CompactModules() {
   return (
     <section
       id="intelligence-modules"
-      className="relative isolate overflow-hidden border-y border-mint/10 bg-midnight py-16 text-white lg:py-24"
+      className="relative isolate overflow-hidden border-y border-mint/10 bg-midnight py-12 text-white lg:py-16"
     >
       {/* Background glow */}
 
@@ -123,10 +123,10 @@ export default function CompactModules() {
             </p>
 
             <h2 className="font-heading text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
-              Powerful intelligence.
+              From a single scan
 
               <span className="block text-mint">
-                Purpose-built capabilities.
+                to a coordinated recall.
               </span>
             </h2>
 
@@ -179,14 +179,14 @@ export default function CompactModules() {
               >
                 <Link
                   to={module.href}
-                  className="group relative block h-full overflow-hidden rounded-2xl border border-mint/10 bg-[#0D2422] p-6 transition-all duration-300 hover:border-mint/40 hover:bg-[#102D28]"
+                  className="group relative block h-full overflow-hidden rounded-xl border border-mint/15 bg-[#0d2015] p-5 transition-all duration-300 hover:border-mint/40 hover:bg-[#102D28]"
                 >
                   <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-brand/10 opacity-0 blur-3xl transition-opacity group-hover:opacity-100" />
 
-                  <div className="relative mb-5 flex items-center justify-between">
+                  <div className="relative mb-3 flex items-center justify-between">
 
                     <div
-                      className="flex h-11 w-11 items-center justify-center rounded-xl"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl"
                       style={{
                         backgroundColor: `${module.color}15`,
                         color: module.color,

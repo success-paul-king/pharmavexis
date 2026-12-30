@@ -102,7 +102,7 @@ export default function About() {
     <section className="bg-[radial-gradient(ellipse_at_78%_42%,#10443877,transparent_57%)]">
       <div className={frame+" grid items-center gap-4 py-10 sm:py-14 lg:grid-cols-[1.17fr_1fr] lg:gap-8"}>
         <header>
-          <p className={label}>About Pharmavexis</p>
+          <p className="pv-tag">About Pharmavexis</p>
           <h1 className="mt-5 max-w-[720px] text-[clamp(2.05rem,4vw,3.65rem)] font-semibold leading-[1.07] text-balance">
             Protecting the integrity of medicines. <span className="text-mint">Connecting the pharmaceutical supply chain.</span>
           </h1>
@@ -116,7 +116,7 @@ export default function About() {
       </div>
     </section>
 
-    <section className="border-y border-white/10 bg-[#0b211e]">
+    <section className="border-y border-white/10 bg-[#0a1e12]">
       <div className={frame+" grid gap-6 py-10 lg:grid-cols-[.85fr_1.4fr] lg:gap-16"}>
         <div><p className={label}>The problem</p><h2 className={title}>Medicines move between teams. Records often stay behind.</h2></div>
         <div className="space-y-4 self-center leading-7 text-[#c1d6d0]">
@@ -159,7 +159,7 @@ export default function About() {
       </div>
     </section>
 
-    <section className="bg-[#10312b]">
+    <section className="bg-[#10321d]">
       <div className={frame+" grid gap-8 py-11 md:grid-cols-2 md:gap-14"}>
         <div><h2 className={label}>Our mission</h2>
           <p className="mt-4 font-heading text-2xl leading-snug font-medium">Protect medicine integrity and reduce preventable losses by giving teams the information they need to make better decisions.</p></div>

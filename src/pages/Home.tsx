@@ -9,7 +9,7 @@ import CompactCTA from "../components/home/CompactCTA";
 
 export default function Home() {
   return (
-    <main>
+    <main className="pv-home">
       <Hero />
       <CapabilitiesStrip />
       <DashboardShowcase />

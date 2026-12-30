@@ -36,11 +36,11 @@ export default function CapabilitiesStrip() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative border-y border-brand/25 bg-[#081C18]">
+    <section className="relative border-y border-brand/25 bg-[#08180e]">
 
       <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-mint/70 to-transparent" />
 
-      <div className="mx-auto grid max-w-360 grid-cols-2 gap-y-8 px-5 py-8 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mx-auto grid max-w-360 grid-cols-2 gap-y-4 px-5 py-5 sm:grid-cols-3 lg:grid-cols-5">
         {capabilities.map((item, index) => {
           const Icon = item.icon;
 
@@ -48,7 +48,7 @@ export default function CapabilitiesStrip() {
             <motion.div
               key={item.title}
               initial={{
-                opacity: 0,
+                opacity: 0.75,
                 y: reduceMotion ? 0 : 15,
               }}
               whileInView={{

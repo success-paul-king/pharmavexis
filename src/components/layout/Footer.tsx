@@ -38,6 +38,9 @@ const footerGroups = [
         label: "About us",
         href: "/about",
       },
+      { label: "Leadership", href: "/company/leadership" },
+      { label: "Our Work", href: "/company/our-work",
+      },
       {
         label: "Insights",
         href: "/insights",
@@ -82,7 +85,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="border-t border-mint/10 bg-[#061311] text-white">
+    <footer className="border-t border-mint/10 bg-[#040e08] text-white">
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
 

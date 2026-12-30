@@ -22,7 +22,7 @@ export default function Demo(){
  <div><p className="mb-3 text-xs font-bold uppercase tracking-[.2em] text-mint">Interactive demo · Sample data</p>
  <h1 className="text-4xl font-semibold sm:text-6xl">Follow a shipment.</h1></div>
  <Link to="/request-demo" className="flex items-center gap-2 text-sm text-mint">Request a guided demo <ArrowRight size={16}/></Link></div>
- <div className="mt-8 grid overflow-hidden rounded-[28px] border border-mint/20 bg-[#0b221f] lg:grid-cols-[1.65fr_1fr]">
+ <div className="mt-8 grid overflow-hidden rounded-xl border border-mint/20 bg-[#0b221f] lg:grid-cols-[1.65fr_1fr]">
  <section className="min-w-0 p-5 sm:p-9" style={{background:'radial-gradient(ellipse at top,#174038,transparent 75%)'}}>
  <div className="flex flex-wrap justify-between gap-2 font-mono text-sm"><span>SH-901 / BX-204</span><span className="text-mint">{time} · 12 cartons</span></div>
  <div className="relative my-9 flex justify-between">
@@ -42,11 +42,11 @@ export default function Demo(){
  {step>0&&<circle cx="427.6" cy="27" r="8" fill="#fbc272"/>}
  <motion.circle cx={x} cy={y} r="7" fill={step===1?'#fbc272':'#a3f7bf'} initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.6}}/></motion.g></svg>
  </div></section>
- <section className="flex flex-col bg-[#eef6ef] p-7 text-midnight sm:p-10">
- <div className="flex items-center gap-2">{stages.map((_,i)=><span key={i} className={'h-1 flex-1 rounded '+(i<=step?'bg-teal-700':'bg-teal-900/15')}/>)}<small className="ml-3 font-mono">0{step+1} / 03</small></div>
+ <section className="flex flex-col bg-[#102619] p-7 text-white sm:p-10">
+ <div className="flex items-center gap-2">{stages.map((_,i)=><span key={i} className={'h-1 flex-1 rounded '+(i<=step?'bg-mint':'bg-white/15')}/>)}<small className="ml-3 font-mono">0{step+1} / 03</small></div>
  <div aria-live="polite" className="my-9 flex-1"><motion.div key={step} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}}>
- {step===1?<AlertTriangle className="text-amber-700"/>:<Check className="text-teal-700"/>}
- <h2 className="mt-4 text-3xl font-semibold">{title}</h2><p className="mt-4 leading-7 text-teal-950/75">{detail}</p></motion.div></div>
- <div className="flex gap-3"><button aria-label="Previous step" disabled={!step} onClick={()=>go(step-1)} className="rounded-xl border border-teal-900/30 p-3 disabled:opacity-30"><ChevronLeft/></button><button onClick={()=>go((step+1)%3)} className="flex flex-1 items-center justify-center gap-3 rounded-xl bg-midnight px-3 py-4 text-sm font-semibold text-mint hover:bg-teal-900">{next}{step===2?<RotateCcw size={17}/>:<ArrowRight size={17}/>}</button></div>
+ {step===1?<AlertTriangle className="text-amber-300"/>:<Check className="text-mint"/>}
+ <h2 className="mt-4 text-3xl font-semibold">{title}</h2><p className="mt-4 leading-7 text-muted">{detail}</p></motion.div></div>
+ <div className="flex gap-3"><button aria-label="Previous step" disabled={!step} onClick={()=>go(step-1)} className="rounded-xl border border-mint/30 p-3 disabled:opacity-30"><ChevronLeft/></button><button onClick={()=>go((step+1)%3)} className="flex flex-1 items-center justify-center gap-3 rounded-xl bg-mint px-3 py-4 text-sm font-semibold text-midnight hover:bg-white">{next}{step===2?<RotateCcw size={17}/>:<ArrowRight size={17}/>}</button></div>
  </section></div></main></MotionConfig>
 }

@@ -42,6 +42,12 @@ const signals:Record<string,string[]>={
  'predictive-intelligence':['4 of 10','+25 min','Verify'],
  compliance:['2 records','1 missing','Signed']
 }
+const intros:Record<string,[string,string]>={
+ Solutions:["Start with the decision.","Find the records behind it."],
+ Industries:["One supply chain.","Different responsibilities."],
+ Resources:["Understand the data.","Explore the platform."],
+ Company:["Meet the people","behind Pharmavexis."]
+}
 const wrap='mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:py-16'
 const heading='text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl'
 const label='mb-5 block text-xs font-bold uppercase tracking-[.18em] text-mint'
@@ -85,14 +91,14 @@ function Content(){
  if(group){
  const gallery=group.href==='/industries'
  const icons=group.href==="/company"?[BookOpen,Users,Files,Mail]:[BookOpen,Files,Users,Mail]
- return <main className={wrap}><span className={label}>Pharmavexis</span><h1 className={heading}>{group.label}</h1>
+ return <main className={wrap}><span className="pv-tag">{group.label}</span><h1 className="pv-title">{intros[group.label]?.[0]} <em className="block">{intros[group.label]?.[1]}</em></h1>
  <div className={'mt-9 grid gap-4 sm:grid-cols-2 '+(gallery?'lg:grid-cols-4':'')}>
  {group.items?.map((entry,i)=>{
  const slug=entry.href.split('/').pop()!
  const Icon=icons[i]
  return <motion.div key={slug} {...enter} transition={{delay:i*.08}}>
- <Link className={'group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 p-6 hover:border-mint '+(gallery?'min-h-80':group.href==='/solutions'?'min-h-48 bg-emerald-dark':'min-h-44 bg-white/5')} to={entry.href}>
- {gallery&&<><Photo slug={slug}/><div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/10"/></>}
+ <Link className={'group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 p-6 hover:border-mint '+(gallery?'min-h-80':group.href==='/solutions'?'min-h-60 bg-emerald-dark':'min-h-44 bg-white/5')} to={entry.href}>
+ {(gallery||solutions[slug])&&<><Photo slug={slug}/><div className="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/25"/></>}
  <div className="relative flex justify-between text-mint">{gallery||solutions[slug]?<span className="font-mono">0{i+1}</span>:<Icon/>}<ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"/></div>
  <div className="relative mt-6"><h2 className="text-2xl font-semibold">{entry.title}</h2><p className="mt-2 text-sm text-white/75">{entry.description}</p></div></Link></motion.div>})}</div></main>
  }
@@ -101,8 +107,8 @@ function Content(){
  if(photos[key])return <main>
  <div className="relative overflow-hidden"><Photo slug={key}/><div className="absolute inset-0 bg-gradient-to-r from-midnight via-midnight/80 to-midnight/20"/>
  <div className={wrap+' relative'}><Link className={label} to="/industries">← Industries</Link><h1 className={heading+' max-w-3xl'}>{item.title}</h1><p className="my-6 max-w-lg text-xl">{story[0]}</p>{demo}</div></div>
- <section className="bg-surface text-midnight"><div className={wrap}><h2 className="mb-7 text-3xl font-semibold">{story[1]}</h2>
- <div className="grid gap-7 md:grid-cols-3">{steps.map(([title,body],i)=><motion.div {...enter} transition={{delay:i*.15}} key={title} className="border-t border-teal-900/25 pt-5"><span className="font-mono text-teal-700">0{i+1}</span><h3 className="my-2 text-xl font-semibold">{title}</h3><p className="text-teal-950/75">{body}</p></motion.div>)}</div></div></section></main>
+ <section className="bg-emerald-dark text-white"><div className={wrap}><h2 className="mb-7 text-3xl font-semibold">{story[1]}</h2>
+ <div className="grid gap-7 md:grid-cols-3">{steps.map(([title,body],i)=><motion.div {...enter} transition={{delay:i*.15}} key={title} className="border-t border-mint/20 pt-5"><span className="font-mono text-mint">0{i+1}</span><h3 className="my-2 text-xl font-semibold">{title}</h3><p className="text-muted">{body}</p></motion.div>)}</div></div></section></main>
  if(solutions[key])return <main className={wrap}>
  <header className="text-center"><Link to="/solutions" className={label}>← Solutions</Link><h1 className={heading}>{item.title}</h1><p className="mt-4 text-lg text-muted">{story[0]}</p></header>
  <section className="mt-9 grid overflow-hidden rounded-3xl bg-emerald-dark md:grid-cols-2">

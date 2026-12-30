@@ -144,7 +144,7 @@ function ArchitectureDiagram() {
   const positions = [65, 155, 245, 335];
 
   return (
-    <div className="relative isolate overflow-hidden rounded-3xl border border-mint/15 bg-[#081B18] px-4 py-8 sm:px-8 lg:px-12">
+    <div className="relative isolate overflow-hidden rounded-xl border border-mint/15 bg-[#081B18] px-4 py-8 sm:px-8 lg:px-12">
 
       {/* Background grid */}
 
@@ -418,7 +418,7 @@ function ArchitectureDiagram() {
                 duration: 4,
                 repeat: Infinity,
               }}
-              className="relative flex h-24 w-24 items-center justify-center rounded-3xl border border-mint/50 bg-[#123B32] lg:h-30 lg:w-30"
+              className="relative flex h-24 w-24 items-center justify-center rounded-xl border border-mint/50 bg-[#123B32] lg:h-30 lg:w-30"
             >
 
               <Cpu
@@ -563,7 +563,7 @@ function ArchitectureDiagram() {
               duration: 4,
               repeat: Infinity,
             }}
-            className="flex h-28 w-28 items-center justify-center rounded-3xl border border-mint/40 bg-[#123B32]"
+            className="flex h-28 w-28 items-center justify-center rounded-xl border border-mint/40 bg-[#123B32]"
           >
 
             <Cpu
@@ -689,7 +689,7 @@ export default function TechnologySection() {
           transition={{
             duration: reduceMotion ? 0 : 0.7,
           }}
-          className="mx-auto mb-16 max-w-240 text-center"
+          className="mb-12 max-w-240 text-left"
         >
 
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-mint/5 px-4 py-2">
@@ -707,19 +707,17 @@ export default function TechnologySection() {
 
           <h1 className="font-heading text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-[1.08] tracking-[-0.055em]">
 
-            Engineered for intelligence.
+            From connected records
 
             <span className="block bg-linear-to-r from-mint to-brand bg-clip-text text-transparent">
-              Designed for integrity.
+              to operational decisions.
             </span>
 
           </h1>
 
           <p className="mx-auto mt-6 max-w-180 text-base leading-relaxed text-muted sm:text-lg">
 
-            A connected technology architecture designed to bring
-            pharmaceutical data, intelligent processing and operational
-            decision support into one unified ecosystem.
+            Follow how sensor readings, inventory records and shipment events become alerts that a quality team can review.
 
           </p>
 

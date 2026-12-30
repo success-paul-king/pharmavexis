@@ -121,7 +121,7 @@ function SecurityVisual() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="relative isolate flex min-h-115 flex-col overflow-hidden rounded-3xl border border-mint/15 bg-[#061311] text-white sm:min-h-140">
+    <div className="relative isolate flex min-h-115 flex-col overflow-hidden rounded-xl border border-mint/15 bg-[#061311] text-white sm:min-h-140">
 
       {/* Background grid */}
 
@@ -469,14 +469,14 @@ export default function SecuritySection() {
   return (
     <section
       id="security"
-      className="relative isolate overflow-hidden bg-[#F4F8F6] py-24 text-midnight lg:py-32"
+      className="relative isolate overflow-hidden bg-midnight py-14 text-white lg:py-20"
     >
 
       {/* Ambient background */}
 
       <div className="pointer-events-none absolute -right-60 top-0 h-150 w-150 rounded-full bg-brand/10 blur-[160px]" />
 
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-120 w-120 rounded-full bg-mint/30 blur-[140px]" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-120 w-120 rounded-full bg-mint/10 blur-[140px]" />
 
       <div className="relative mx-auto max-w-360 px-5 sm:px-10">
 
@@ -495,17 +495,17 @@ export default function SecuritySection() {
           transition={{
             duration: reduceMotion ? 0 : 0.7,
           }}
-          className="mx-auto mb-16 max-w-230 text-center"
+          className="mb-12 max-w-240 text-left"
         >
 
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/5 px-4 py-2">
 
             <ShieldCheck
               size={16}
-              className="text-[#0D9488]"
+              className="text-[#68eb9d]"
             />
 
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0D9488]">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#68eb9d]">
 
               Security and governance
 
@@ -525,7 +525,7 @@ export default function SecuritySection() {
 
           </h1>
 
-          <p className="mx-auto mt-6 max-w-170 text-base leading-relaxed text-[#647872] sm:text-lg">
+          <p className="mx-auto mt-6 max-w-170 text-base leading-relaxed text-[#afc6b7] sm:text-lg">
 
             Pharmaceutical intelligence demands more than
             connected information. It requires responsible
@@ -592,8 +592,8 @@ export default function SecuritySection() {
                   }}
                   className={`group relative isolate flex cursor-pointer flex-col overflow-hidden rounded-2xl border p-6 text-left transition-colors duration-300 ${
                     isActive
-                      ? "border-[#0D9488]/50 bg-[#E6F4EE]"
-                      : "border-[#DCE8E2] bg-white hover:border-brand/40"
+                      ? "border-[#68eb9d]/50 bg-[#153e29]"
+                      : "border-[#24412e] bg-emerald-dark hover:border-brand/40"
                   }`}
                 >
 
@@ -601,7 +601,7 @@ export default function SecuritySection() {
 
                     <motion.div
                       layoutId="active-security-layer"
-                      className="absolute inset-x-6 top-0 h-0.5 bg-linear-to-r from-transparent via-[#0D9488] to-transparent"
+                      className="absolute inset-x-6 top-0 h-0.5 bg-linear-to-r from-transparent via-[#68eb9d] to-transparent"
                     />
 
                   )}
@@ -613,7 +613,7 @@ export default function SecuritySection() {
                       <Icon
                         size={25}
                         strokeWidth={1.6}
-                        className="text-[#0D9488]"
+                        className="text-[#68eb9d]"
                       />
 
                     </div>
@@ -632,15 +632,15 @@ export default function SecuritySection() {
 
                   </h3>
 
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#647872]">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#afc6b7]">
 
                     {layer.description}
 
                   </p>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[#DCE8E2] pt-4">
+                  <div className="mt-5 flex items-center justify-between border-t border-[#24412e] pt-4">
 
-                    <span className="text-xs font-semibold text-[#0D9488]">
+                    <span className="text-xs font-semibold text-[#68eb9d]">
 
                       {isActive ? "Selected" : "Explore layer"}
 
@@ -648,7 +648,7 @@ export default function SecuritySection() {
 
                     <ArrowUpRight
                       size={17}
-                      className="text-[#0D9488] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="text-[#68eb9d] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
 
                   </div>
@@ -663,7 +663,7 @@ export default function SecuritySection() {
 
         {/* Dynamic security information */}
 
-        <div className="mt-6 overflow-hidden rounded-3xl border border-[#DCE8E2] bg-white shadow-[0_15px_60px_rgba(6,19,17,0.04)]">
+        <div className="mt-6 overflow-hidden rounded-xl border border-[#24412e] bg-emerald-dark shadow-[0_15px_60px_rgba(6,19,17,0.04)]">
 
           <AnimatePresence mode="wait">
 
@@ -696,12 +696,12 @@ export default function SecuritySection() {
                   <ActiveIcon
                     size={30}
                     strokeWidth={1.5}
-                    className="text-[#0D9488]"
+                    className="text-[#68eb9d]"
                   />
 
                 </div>
 
-                <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#0D9488]">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#68eb9d]">
 
                   Security layer {selectedLayer.number}
 
@@ -713,7 +713,7 @@ export default function SecuritySection() {
 
                 </h3>
 
-                <p className="mt-4 max-w-145 leading-relaxed text-[#647872]">
+                <p className="mt-4 max-w-145 leading-relaxed text-[#afc6b7]">
 
                   {selectedLayer.detail}
 
@@ -740,15 +740,15 @@ export default function SecuritySection() {
                     transition={{
                       delay: reduceMotion ? 0 : index * 0.08,
                     }}
-                    className="flex min-h-20 items-center gap-3 rounded-xl border border-[#DCE8E2] bg-[#F4F8F6] p-4"
+                    className="flex min-h-20 items-center gap-3 rounded-xl border border-[#24412e] bg-midnight p-4"
                   >
 
                     <CheckCircle2
                       size={19}
-                      className="shrink-0 text-[#0D9488]"
+                      className="shrink-0 text-[#68eb9d]"
                     />
 
-                    <span className="text-sm leading-relaxed text-[#36534C]">
+                    <span className="text-sm leading-relaxed text-[#d3e9da]">
 
                       {feature}
 
@@ -778,7 +778,7 @@ export default function SecuritySection() {
             y: 0,
           }}
           viewport={{ once: true }}
-          className="mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#DCE8E2] bg-white/70 p-6 sm:p-8 lg:flex-row lg:items-center"
+          className="mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#24412e] bg-emerald-dark/70 p-6 sm:p-8 lg:flex-row lg:items-center"
         >
 
           <div className="flex items-start gap-4">
@@ -788,7 +788,7 @@ export default function SecuritySection() {
               <Shield
                 size={26}
                 strokeWidth={1.6}
-                className="text-[#0D9488]"
+                className="text-[#68eb9d]"
               />
 
             </div>
@@ -801,7 +801,7 @@ export default function SecuritySection() {
 
               </h4>
 
-              <p className="mt-2 max-w-180 text-sm leading-relaxed text-[#647872]">
+              <p className="mt-2 max-w-180 text-sm leading-relaxed text-[#afc6b7]">
 
                 Pharmavexis is designed to support qualified
                 pharmaceutical professionals, not replace

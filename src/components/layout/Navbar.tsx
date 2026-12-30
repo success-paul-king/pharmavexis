@@ -129,7 +129,7 @@ export default function Navbar() {
   const renderUnderline = () => (
     <motion.span
       layoutId="desktop-navigation-indicator"
-      className="absolute inset-x-0 bottom-4 h-0.5 rounded-full bg-mint"
+      className="absolute inset-x-0 bottom-1 h-0.5 rounded-full bg-mint"
       transition={
         reduceMotion
           ? { duration: 0 }
@@ -147,14 +147,14 @@ export default function Navbar() {
       className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${
         scrolled || activeMenu || mobileOpen
           ? "bg-midnight/95 backdrop-blur-xl border-b border-white/10"
-          : "bg-midnight/30 backdrop-blur-md border-b border-white/5"
+          : "bg-midnight/95 backdrop-blur-md border-b border-white/5"
       }`}
     >
       <div
         className="relative mx-auto max-w-360 px-5 lg:px-8"
         onMouseLeave={() => setActiveMenu(null)}
       >
-        <div className="flex h-20 items-center justify-between gap-4">
+        <div className="flex h-16 items-center justify-between gap-4">
 
           {/* Brand logo */}
           <div onClick={handleNavigation}>
@@ -175,7 +175,7 @@ export default function Navbar() {
                 onClick={handleNavigation}
                 onMouseEnter={() => setActiveMenu(null)}
                 className={({ isActive }) =>
-                  `relative block whitespace-nowrap py-7 text-[13px] font-medium transition-colors duration-300 ${
+                  `relative block whitespace-nowrap py-5 text-[13px] font-medium transition-colors duration-300 ${
                     isActive
                       ? "text-mint"
                       : "text-white/75 hover:text-mint"
@@ -211,7 +211,7 @@ export default function Navbar() {
                       onClick={event => setActiveMenu(
                         event.detail===0 && activeMenu===group.label ? null : group.label
                       )}
-                      className={`relative flex items-center gap-1.5 whitespace-nowrap py-7 text-[13px] font-medium transition-colors ${
+                      className={`relative flex items-center gap-1.5 whitespace-nowrap py-5 text-[13px] font-medium transition-colors ${
                         activeMenu === group.label || currentGroup === group.label
                           ? "text-mint"
                           : "text-white/75 hover:text-mint"
@@ -236,7 +236,7 @@ export default function Navbar() {
                       onMouseEnter={() => setActiveMenu(null)}
                       onClick={handleNavigation}
                       className={({ isActive }) =>
-                        `relative block whitespace-nowrap py-7 text-[13px] font-medium transition-colors duration-300 ${
+                        `relative block whitespace-nowrap py-5 text-[13px] font-medium transition-colors duration-300 ${
                           isActive
                             ? "text-mint"
                             : "text-white/75 hover:text-mint"
@@ -270,9 +270,9 @@ export default function Navbar() {
             <Link
               to="/request-demo"
               onClick={handleNavigation}
-              className="group inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-mint px-5 py-3 text-sm font-semibold text-midnight transition-all hover:bg-white hover:shadow-[0_0_30px_#A3F7BF30]"
+              className="group inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-mint px-4 py-2 text-sm font-semibold text-midnight transition-all hover:bg-white hover:shadow-[0_0_30px_#A3F7BF30]"
             >
-              Get started
+              Request a demo
 
               <ArrowUpRight
                 size={16}
@@ -421,7 +421,7 @@ export default function Navbar() {
             transition={{
               duration: reduceMotion ? 0 : 0.2,
             }}
-            className="xl:hidden max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-white/10 bg-midnight px-5 py-5"
+            className="xl:hidden max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-white/10 bg-midnight px-5 py-5"
           >
             {/* Mobile Home */}
             <NavLink
@@ -534,7 +534,7 @@ export default function Navbar() {
                 onClick={handleNavigation}
                 className="rounded-lg bg-mint px-4 py-3 text-center text-sm font-semibold text-midnight"
               >
-                Get started
+                Request a demo
               </Link>
             </div>
           </motion.nav>
