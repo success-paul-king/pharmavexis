@@ -17,6 +17,10 @@ const footerGroups = [
         label: "Platform overview",
         href: "/platform",
       },
+      { label: "Solutions", href: "/solutions" },
+      {label:"Pharmavexis AI",href:"/ai"},
+      {label:"Sign up",href:"/signup",
+      },
       {
         label: "Technology",
         href: "/technology",
@@ -42,7 +46,8 @@ const footerGroups = [
       { label: "Our Work", href: "/company/our-work",
       },
       {
-        label: "Insights",
+        label: "Resources", href: "/resources" },
+      { label: "Insights",
         href: "/insights",
       },
       {

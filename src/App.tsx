@@ -1,3 +1,5 @@
+import Signup from "./pages/Signup"
+import Intelligence from "./pages/Intelligence"
 import {Portfolio, CaseStudy} from "./pages/Work"
 import {studies} from "./data/studies"
 import {MotionConfig} from "motion/react"
@@ -23,7 +25,7 @@ function Site(){
   window.scrollTo({top:0,behavior:"instant"})
   const study=pathname.startsWith('/company/our-work/')?studies.find(s=>pathname.endsWith('/'+s.slug)):undefined
   const entry=navigation.flatMap(g=>g.items??[]).find(i=>i.href===pathname)
-  const title=study?.name ?? entry?.title ?? pathname.split('/').pop()?.replaceAll('-',' ')
+  const title=({"/ai":"AI demand forecasting","/signup":"Sign up"} as Record<string,string>)[pathname] ?? study?.name ?? entry?.title ?? pathname.split('/').pop()?.replaceAll('-',' ')
   document.querySelector('meta[name="description"]')?.setAttribute('content',
     study ? study.title+'. Fictional implementation. '+study.profile :
     entry?.description ?? 'Explore Pharmavexis pharmaceutical intelligence for medicine integrity, inventory, storage and distribution.')
@@ -34,6 +36,8 @@ function Site(){
  <Route path="company/our-work" element={<Portfolio/>}/>
  <Route path="company/our-work/:slug" element={<CaseStudy/>}/>
  <Route path="company/about" element={<About/>}/>
+ <Route path="signup" element={<Signup/>}/>
+ <Route path="ai" element={<Intelligence/>}/>
  <Route path="demo" element={<Demo/>}/>
  <Route index element={<Home/>}/>
  <Route path="platform" element={<Platform/>}/>
@@ -41,7 +45,7 @@ function Site(){
  <Route path="technology" element={<main><Technology/></main>}/>
  <Route path="security" element={<main><Security/></main>}/>
  <Route path="pricing" element={<main><Pricing/></main>}/>
- {['contact','request-demo','signup','login'].map(p=><Route key={p} path={p} element={<Contact key={pathname}/>}/>)}
+ {['contact','request-demo','login'].map(p=><Route key={p} path={p} element={<Contact key={pathname}/>}/>)}
  {Object.entries({'our-work':'company/our-work',leadership:'company/leadership',about:'company/about',careers:'company/careers',insights:'resources/insights','industries/hospitals':'industries/healthcare'}).map(([from,to])=><Route key={from} path={from} element={<Navigate replace to={'/'+to}/>}/>)}
  <Route path="*" element={<Directory key={pathname}/>}/>
  </Route></Routes>

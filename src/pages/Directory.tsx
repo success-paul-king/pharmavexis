@@ -86,6 +86,7 @@ function Content(){
  }
  const study=studies.find(s=>s.slug===examples[key]||s.capabilities.includes(key))
  const demo=<div className="flex flex-wrap items-center gap-5"><Link className={action} to="/demo">Try the demo <ArrowRight size={17}/></Link>
+ {key==="predictive-intelligence"&&<Link className="text-mint" to="/ai">Run an AI forecast →</Link>}
  {study&&<Link to={"/company/our-work/"+study.slug} className="text-sm font-semibold text-mint hover:underline">View {study.name} case study →</Link>}
  </div>
  if(group){

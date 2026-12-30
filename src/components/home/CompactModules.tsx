@@ -69,11 +69,11 @@ const modules = [
     color: "#86EFAC",
   },
   {
-    title: "AI Intelligence",
+    title: "AI demand forecasting",
     description:
-      "Surface operational patterns and potential risks for human assessment.",
+      "Compare weekly demand patterns and estimate next week’s stock needs.",
     icon: BrainCircuit,
-    href: "/platform/predictive-intelligence",
+    href: "/ai",
     color: "#C4B5FD",
   },
   {

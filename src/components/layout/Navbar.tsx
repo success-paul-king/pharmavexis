@@ -61,7 +61,7 @@ const icons = {
 export default function Navbar() {
   const {pathname}=useLocation()
   const currentGroup = navigation.find(group =>
-    pathname === group.href || pathname.startsWith(group.href + "/") ||
+    (pathname === "/ai" && group.href === "/platform") || pathname === group.href || pathname.startsWith(group.href + "/") ||
     group.items?.some(item=>item.href===pathname)
   )?.label
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
@@ -118,7 +118,7 @@ export default function Navbar() {
   };
 
   const menuItems = navigation.filter(
-    (group) => group.href !== "/"
+    (group) => !["/", "/solutions", "/resources"].includes(group.href)
   );
 
   const selectedGroup = menuItems.find(
@@ -167,28 +167,6 @@ export default function Navbar() {
               aria-label="Main navigation"
               className="hidden xl:flex items-center gap-4 2xl:gap-6"
             >
-
-              {/* Home */}
-              <NavLink
-                to="/"
-                end
-                onClick={handleNavigation}
-                onMouseEnter={() => setActiveMenu(null)}
-                className={({ isActive }) =>
-                  `relative block whitespace-nowrap py-5 text-[13px] font-medium transition-colors duration-300 ${
-                    isActive
-                      ? "text-mint"
-                      : "text-white/75 hover:text-mint"
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    Home
-                    {isActive && renderUnderline()}
-                  </>
-                )}
-              </NavLink>
 
               {/* Other navigation items */}
               {menuItems.map((group) => (
@@ -268,11 +246,11 @@ export default function Navbar() {
             </Link>
 
             <Link
-              to="/request-demo"
+              to="/signup"
               onClick={handleNavigation}
               className="group inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-mint px-4 py-2 text-sm font-semibold text-midnight transition-all hover:bg-white hover:shadow-[0_0_30px_#A3F7BF30]"
             >
-              Request a demo
+              Sign up
 
               <ArrowUpRight
                 size={16}
@@ -423,23 +401,6 @@ export default function Navbar() {
             }}
             className="xl:hidden max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-white/10 bg-midnight px-5 py-5"
           >
-            {/* Mobile Home */}
-            <NavLink
-              to="/"
-              end
-              onClick={handleNavigation}
-              className={({ isActive }) =>
-                `mb-2 flex items-center justify-between rounded-xl px-4 py-4 text-base font-medium transition-colors ${
-                  isActive
-                    ? "bg-mint/10 text-mint"
-                    : "text-white hover:bg-white/5 hover:text-mint"
-                }`
-              }
-            >
-              Home
-              <ArrowRight size={17} />
-            </NavLink>
-
             {/* Mobile menu items */}
             {menuItems.map((group) => (
               <div
@@ -530,11 +491,11 @@ export default function Navbar() {
               </Link>
 
               <Link
-                to="/request-demo"
+                to="/signup"
                 onClick={handleNavigation}
                 className="rounded-lg bg-mint px-4 py-3 text-center text-sm font-semibold text-midnight"
               >
-                Request a demo
+                Sign up
               </Link>
             </div>
           </motion.nav>

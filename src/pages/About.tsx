@@ -1,3 +1,4 @@
+import CompanyDetails from "../components/CompanyDetails"
 import { Link } from "react-router-dom"
 import { motion, MotionConfig, useReducedMotion } from "motion/react"
 import { ArrowUpRight, ScanBarcode, Thermometer, ClipboardCheck, Pill, Truck, Boxes } from "lucide-react"
@@ -184,6 +185,7 @@ export default function About() {
 
 export function Founders(){
   return (
+    <>
     <section className="bg-white text-[#092521]">
       <div className={frame+" py-14 sm:py-16"}>
         <p className={eyebrow+" text-teal-700"}>The people behind Pharmavexis</p>
@@ -202,6 +204,7 @@ export function Founders(){
           </motion.article>)}</div>
       </div>
     </section>
-
+    <CompanyDetails/>
+    </>
   )
 }

@@ -361,6 +361,7 @@ export default function PricingSection() {
 
                 </Link>
 
+                <Link to={"/signup?plan="+plan.id} className="mt-4 block text-center text-sm font-semibold text-mint hover:underline">Sign up for {plan.name} →</Link>
               </motion.article>
             );
           })}
